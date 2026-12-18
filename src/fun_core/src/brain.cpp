@@ -1,12 +1,11 @@
 // brain: runs the scenes of docs/Script.md, one at a time.
 //
-// This file is only the ROS side. All the scene rules live in fun_core::Machine (no ROS, unit
-// tested); this node gives the Machine its hardware (fun_core::Hardware), its inputs and a
+// This file is only the ROS side. All the scene rules live in fun_core::Machine; this node gives the Machine its hardware (fun_core::Hardware), its inputs and a
 // 50 Hz tick, and registers the scenes.
 //
 // Topics and actions (N = device ID):
 //   subscribes /teensy/btn_N, /teensy/slider_N, /teensy/hall_N,
-//   subscribes /presence (Presence)                               from the camera node / dashboard
+//   subscribes /presence (Presence)                               from the camera node
 //   publishes  /teensy/lamp_N, /teensy/strip, /teensy/magnet, /teensy/motor_N,
 //              /teensy/act_N, /teensy/solenoid, /teensy/snapshot  to teensy_node
 //   publishes  /button_leds/led_N                                 to button_led_node
@@ -18,14 +17,12 @@
 //   action client /play_clip (PlayClip)                           clip_player
 //
 // Parameters:
-//   start_scene      (string, "intro")  the scene the show starts with. The brain always begins
-//                                       in "reboot" (quiet, spare button lit); pressing the
-//                                       spare button there goes to start_scene
+//   start_scene      (string, "intro")  only logged: the brain always begins in "reboot"
+//                                       (quiet, spare button lit), whose spare button goes to intro
 //   restart_button   (int, 3)           holding this button restart_hold_sec ends the brain,
 //   restart_hold_sec (double, 5.0)      which ends the whole launch (on_exit="shutdown"). The
 //                                       fun-show service then pulls, builds and starts it again
 //                                       (scripts/show_service.sh). 0 = off
-//   reboot.spare_level (int, 40)        the spare button's glow while in "reboot"
 //   start_delay_sec  (double, 1.0)      wait for the other nodes to connect before starting
 //   num_buttons, num_sliders, num_halls, num_lamps, num_actuators: must match teensy_node
 //   button_leds      (int[], [0,2,1,3]) button_leds[i] = the button (ID) that LED i sits in;

@@ -1,6 +1,5 @@
 #pragma once
-// Small pure functions used by the scenes. No ROS here, so they can be unit tested
-// (see test/test_scene_logic.cpp).
+// Small pure functions used by the scenes.
 
 #include <algorithm>
 #include <cmath>

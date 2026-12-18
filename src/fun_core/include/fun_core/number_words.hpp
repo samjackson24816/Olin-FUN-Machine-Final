@@ -1,7 +1,5 @@
 #pragma once
 // How the character says a favorite number typed on the keypad (Reconciliation).
-// The rules are the "Reading rules" in docs/Keypad scene favorite number — behavior spec.md.pdf.
-// No ROS here, so it can be unit tested (see test/test_number_words.cpp).
 //
 // Each word is the end of a clip ID: the scene plays "rc_" + word. The words are
 //   "zero" .. "nineteen", "twenty" .. "ninety" (round tens), "hundred",
