@@ -1,0 +1,33 @@
+# The ROS 2 environment. Run tasks with: pixi run <task>
+[workspace]
+name = "fun-machine"
+channels = ["https://prefix.dev/robostack-lyrical", "conda-forge"]
+platforms = ["linux-aarch64", "osx-arm64", "linux-64"]
+channel-priority = "disabled"
+
+[dependencies]
+ros-lyrical-ros-base = "*"
+ros-lyrical-ament-cmake = "*"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+pkg-config = "*"
+# camera_node's person detector, without GUI libraries.
+libopencv = { version = "*", build = "headless*" }
+# mpv is not here: the conda build has no video output, so setup_pi.sh installs it with apt.
+
+[tasks]
+build = "colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release"
+clean = "rm -rf build install log"
+# One time on the Pi: installs mpv and lets the root-only nodes start (asks for the sudo password).
+setup-pi = "sudo scripts/setup_pi.sh"
+# Flash the Teensy (turn the 12 V supply off first).
+upload-teensy = "scripts/upload_teensy.sh"
+# One time on the Pi: run the show as a service at boot.
+install-services = "scripts/service/install.sh"
+show-start = "systemctl --user start fun-show"
+show-stop = "systemctl --user stop fun-show"
+show-restart = "systemctl --user restart fun-show"
+# --user-unit, not --user: this Pi keeps no per-user journal, so --user shows nothing.
+show-logs = "journalctl --user-unit fun-show -f"

@@ -1,0 +1,17 @@
+# Installed by scripts/service/install.sh, which fills in REPO.
+[Unit]
+Description=Olin FUN Machine show
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=REPO/scripts/show_service.sh
+# Hold-to-restart: the brain exits, the launch stops with it, and this starts it again.
+Restart=always
+RestartSec=1
+# Not SIGINT: the background noise bed ignores it, so stopping waited out the timeout.
+KillSignal=SIGTERM
+TimeoutStopSec=8
+
+[Install]
+WantedBy=default.target

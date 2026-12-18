@@ -1,0 +1,12 @@
+# Play a clip: a voice line and/or video, looked up by clip_id in clips.yaml.
+# A new goal aborts the one playing. A missing file ends with STATUS_FAILED,
+# and the brain skips the line instead of getting stuck.
+
+string clip_id   # e.g. "dollar_ask_01"
+bool loop        # true = repeat until canceled
+---
+uint8 STATUS_COMPLETED=0
+uint8 STATUS_CANCELED=1
+uint8 STATUS_FAILED=2
+uint8 status
+---
