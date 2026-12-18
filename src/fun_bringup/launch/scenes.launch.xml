@@ -1,0 +1,35 @@
+<!-- The show from docs/Script.md on the real machine. scripts/run_show.sh starts it. -->
+<launch>
+  <arg name="port" default="/dev/ttyACM0"/>
+  <arg name="media_dir" default="$(env PWD)/clipped_footage"/>
+  <arg name="audio_device" default="auto"/>
+  <arg name="hwdec" default="no"/>
+
+  <node pkg="fun_hardware" exec="teensy_node" name="teensy" output="screen">
+    <param name="port" value="$(var port)"/>
+  </node>
+
+  <!-- The LEDs and the matrix need root: run `pixi run setup-pi` once so sudo needs no password -->
+  <node pkg="fun_hardware" exec="button_led_node" name="button_leds" output="screen"
+        launch-prefix="sudo -n -E"/>
+  <node pkg="fun_hardware" exec="matrix_node" name="matrix" output="screen"
+        launch-prefix="sudo -n -E"/>
+
+  <node pkg="fun_hardware" exec="clip_player_node" name="clip_player" output="screen">
+    <param from="$(find-pkg-share fun_hardware)/config/clips.yaml"/>
+    <param name="media_dir" value="$(var media_dir)"/>
+    <param name="audio_device" value="$(var audio_device)"/>
+    <param name="hwdec" value="$(var hwdec)"/>
+  </node>
+
+  <!-- Lower priority so mpv wins when they compete for the CPU -->
+  <node pkg="fun_hardware" exec="camera_node" name="camera" output="screen"
+        launch-prefix="nice -n 10"/>
+
+  <!-- When the brain stops (hold-to-restart or a crash) the launch stops, and the service restarts it -->
+  <node pkg="fun_core" exec="brain" name="brain" output="screen" on_exit="shutdown">
+    <param name="start_delay_sec" value="2.5"/>
+    <param name="arrival_button" value="-1"/>  <!-- the camera sets presence -->
+    <param name="button_leds" value="[0, 2, 1, 3]"/>  <!-- the button each LED sits in, as wired -->
+  </node>
+</launch>
