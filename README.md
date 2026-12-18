@@ -2,6 +2,8 @@
 
 Final repo for the Olin FUN Machine, Principles of Integrated Engineering 2026.
 
+This repo is contains the slimmed-down, simplified, and cleaned-up code from our project.  We decided to create a final repo because our original version control system was very messy and convoluted.  We have documented our development process extensively on our website.
+
 An interactive prank machine. A Raspberry Pi runs the show using ROS 2. A Teensy 4.1 reads the buttons, sliders and sensors and drives the motors and lights. The show is described scene by scene in [docs/Script.md](docs/Script.md), and the Pi-Teensy serial protocol is in [docs/pi-teensy-protocol.md](docs/pi-teensy-protocol.md).
 
 ## Layout
