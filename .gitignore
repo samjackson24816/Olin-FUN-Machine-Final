@@ -1,0 +1,7 @@
+build/
+install/
+log/
+.pixi/
+.DS_Store
+.vscode/
+__pycache__/
