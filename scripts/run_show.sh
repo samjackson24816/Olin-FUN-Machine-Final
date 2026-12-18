@@ -43,5 +43,5 @@ source scripts/audio_sink.sh
 # ROS setup does not work with 'set -u', so use a new shell.
 exec pixi run --frozen bash -c \
   'source install/setup.bash && exec ros2 launch fun_bringup scenes.launch.xml "$@"' \
-  launch use_sim:=false matrix_hw:=true camera:=true "port:=$PORT" \
+  launch "port:=$PORT" \
   "media_dir:=$PWD/clipped_footage" "audio_device:=pulse/$AUDIO_SINK" hwdec:=v4l2m2m-copy "$@"
