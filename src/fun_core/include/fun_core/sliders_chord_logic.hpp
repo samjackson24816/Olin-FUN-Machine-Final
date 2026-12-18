@@ -1,8 +1,7 @@
 #pragma once
-// Pure functions for the sliders_chord scene. No ROS here, so they can be unit tested
-// (see test/test_sliders_chord_logic.cpp).
+// Pure functions for the sliders_chord scene.
 //
-// The mix follows the "Slider scene test" bench, method "Three voices, focus":
+// The mix:
 //   - slider 1 sings low, slider 2 mid, slider 3 high;
 //   - each voice crossfades "nooo" -> "yeees" on its own slider's distance to its target;
 //   - the slider being moved is loud, the other two drop back;

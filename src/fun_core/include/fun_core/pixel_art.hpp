@@ -12,7 +12,6 @@
 //   m_.matrix_pixels(heart);
 //
 // With several frames and a frame_sec, matrix_node loops them by itself until the next command.
-// No ROS here, so it can be unit tested (test/test_pixel_art.cpp).
 
 #include <cstdint>
 #include <map>
